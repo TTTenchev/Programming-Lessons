@@ -1,0 +1,279 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Youtube wanna-be</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <div class="header">
+            <span class="YoutubeLogo">
+                <i class="fa-solid fa-list"></i>
+                <i class="fa-brands fa-youtube"></i>YouTube <sup class="BG">BG</sup>
+            </span>
+            <span class="Search"><input class="inputSearch" type="text" placeholder="Търсене">
+                <i class="fa-regular fa-keyboard fa-item"></i>
+                <i class="fa-solid fa-magnifying-glass fa-item"></i>
+                <i class="fa-solid fa-microphone fa-item"></i>
+            </span>
+            <ul id="AccountItems" class="AccountItems">
+            </ul>
+        </div>
+        <div class="main">
+            <div id="aside" class="aside">
+            </div>
+            <div id="nav" class="nav">
+                <div id="startSearch"></div>
+                <div id="videos"></div>
+                <div id="shorts" class="shortsMenu">
+                    <span class="shortsName">
+                        <i class="fa-brands fa-square-youtube"></i>Shorts
+                    </span>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <script>
+//Account Top Right Icons
+        function addAccountItems(arr) {
+            const accountItemsList = document.getElementById("AccountItems");
+
+            for (let i = 0; i < arr.length; i++) {
+                let listItem = document.createElement("li");
+                let itemInfo = document.createElement("i");
+
+                listItem.className = "AccountItem"
+                itemInfo.className = `${arr[i]} fa-item`;
+
+                listItem.appendChild(itemInfo);
+                accountItemsList.appendChild(listItem);
+            }
+        }
+        const accItems = ["fa-solid fa-upload", "fa-solid fa-bell", "fa-regular fa-circle-user"]
+        addAccountItems(accItems)
+
+//Aside Start
+        function addSectionInStartAside(arr) {
+            const startAside = document.getElementById("aside");
+            const addStart = document.createElement("ul");
+            addStart.className = "startAside";
+            for (let i = 0; i < arr.length; i++) {
+                let startItem = document.createElement("li");
+                startItem.innerHTML = `<span class="asideText"><i class="${arr[i].class} fa-item"></i> ${arr[i].inner} </span>`;
+                addStart.appendChild(startItem);
+            }
+            startAside.appendChild(addStart);
+        }
+
+        function addSectionInAside(obj) {
+            const startAside = document.getElementById("aside");
+            const addList = document.createElement("ul");
+            const addName = document.createElement("h3");
+
+            addName.innerText = obj.listName;
+            addName.className = `${obj.asideListNameClass}`;
+            addList.className = `${obj.asideClassName}`;
+
+            startAside.appendChild(addName);
+            for (let i = 0; i < obj.listItems.length; i++) {
+                let asideItem = document.createElement("li");
+                asideItem.className = `${obj.liClass}`;
+                asideItem.innerHTML = `<span> <i class="${obj.listItems[i].class} fa-item"> </i> ${obj.listItems[i].inner} </span>`
+                addList.appendChild(asideItem);
+            }
+            startAside.appendChild(addList);
+        }
+
+        const startItems = [{ class: "fa-solid fa-house", inner: 'Начало' }, { class: "fa-brands fa-square-youtube", inner: 'Shorts' }];
+        addSectionInStartAside(startItems);
+
+        class asideClass {
+            listItems = Array;
+
+            listName = String;
+            // "Абонаменти",
+            asideClassName = String;
+            // "subList",
+            liClass = String;
+            // "subItem",
+            asideListNameClass = String;
+        }
+
+//Aside Subs
+        const aside = new asideClass;
+        aside.listItems = [{ class: "fa-regular fa-circle-user", inner: "Sidemen" },
+        { class: "fa-regular fa-circle-user", inner: "OG Crew" },
+        { class: "fa-regular fa-circle-user", inner: "Hi Im Coconut" },
+        { class: "fa-regular fa-circle-user", inner: "KSI" },
+        { class: "fa-regular fa-circle-user", inner: "YeahMad" },
+        { class: "fa-regular fa-circle-user", inner: "KSI+" },
+        { class: "fa-regular fa-circle-user", inner: "ProtatoMonster" },
+        { class: "fa-solid fa-arrow-down", inner: "Показване на още" }];
+
+        aside.listName = "Абонаменти";
+        aside.asideClassName = "subList";
+        aside.liClass = "subItem";
+        aside.asideListNameClass = "asideListClass";
+        addSectionInAside(aside);
+
+        const aboutMe = new asideClass;
+//Aside About me
+        aboutMe.listItems = [{ class: "fa-solid fa-tv", inner: "Вашият канал" },
+        { class: "fa-regular fa-clock", inner: "История" },
+        { class: "fa-solid fa-list", inner: "Плейлисти" },
+        { class: "fa-regular fa-clock", inner: "За гледане по-късно" },
+        { class: "fa-regular fa-thumbs-up", inner: "Харесани видеоклипове" }];
+        aboutMe.listName = "Вие";
+        aboutMe.asideClassName = "aboutMe";
+        aboutMe.liClass = "aboutMeItem";
+        aboutMe.asideListNameClass = "asideListClass"
+        addSectionInAside(aboutMe);
+
+//Categories/Nav
+        function createNavList(categories) {
+
+            let nav = document.getElementById('startSearch');
+            let navList = document.createElement('ul');
+
+            navList.className = `${categories.navListClass}`;
+            nav.appendChild(navList);
+
+            for (let i = 0; i < categories.spaninfo.length; i++) {
+                let listItem = document.createElement('li');
+                listItem.className = `${categories.listItemClass}`;
+                listItem.innerHTML = `<span> ${categories.spaninfo[i]} </span>`
+                navList.appendChild(listItem);
+            }
+        }
+
+        class categories {
+            navListClass = String;
+            listItemClass = String;
+            spanInfo = Array;
+        }
+
+        categories.navListClass = "navList";
+        categories.listItemClass = "navItem";
+        categories.spaninfo = ["Всички", "Игри", "Подкаст Емисии", "Модификация на Minecraft",
+            "На живо", "Скеч комедия", "Готварство", "Наскоро качени", "Гледани", "Нови за вас"]
+
+        createNavList(categories);
+
+//Videos
+        class mainVideos {
+            videoThumbnail = Array;
+            video = videoCover;
+        }
+
+        class videoCover {
+            icon = String;
+            videoName = Array;
+            creatorNameClass = String;
+            creatorName = Array;
+            viewsAndTime = Array;
+        }
+        function videoGeneration(obj) {
+
+            let mainPage = document.getElementById('videos');
+            let videoList = document.createElement("ul");
+
+            mainPage.appendChild(videoList);
+            videoList.className = "mainVideos";
+
+            for (let i = 0; i < obj.videoThumbnail.length; i++) {
+                let listItem = document.createElement("li");
+
+                let videoImage = document.createElement("img");
+
+                videoImage.className = "videoThumbnail";
+                videoImage.src = `${obj.videoThumbnail[i]}`;
+
+                let videoCover = document.createElement("span");
+                let icon = document.createElement("i");
+                let videoName = document.createElement("h4");
+                let videoLink = document.createElement("a");
+                let videoCreatorName = document.createElement("span");
+                let videoViews = document.createElement("span");
+
+                videoCover.className = "videoCover";
+                icon.className = `${videos.video.icon} fa-item`;
+                videoName.className = "videoInformation";
+                videoLink.className = "youtubeVideo";
+                videoLink.href = "https://www.youtube.com/watch?v=QDia3e12czc";
+                videoLink.innerText = `${videos.video.videoName}`;
+                videoCreatorName.className = "accountName lightGray";
+                videoCreatorName.innerText = `${videos.video.creatorName[i]}`
+                videoViews.className = "viewCount lightGray";
+                videoViews.innerText = `${videos.video.viewsAndTime[i].views} преди ${videos.video.viewsAndTime[i].timePosted}`;
+
+                videoList.appendChild(listItem);
+                listItem.appendChild(videoImage);
+                listItem.appendChild(videoCover);
+                videoCover.appendChild(icon);
+                videoCover.appendChild(videoName);
+                videoName.appendChild(videoLink);
+                videoName.appendChild(videoCreatorName);
+                videoName.appendChild(videoViews);
+            }
+        }
+
+        const videos = new mainVideos;
+        videos.videoThumbnail = ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY4hoIaghtOYiuSokk4ql9dMamaN_zk2UqZg&s",
+            "https://img.magnific.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg?semt=ais_hybrid&w=740&q=80",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9YYh5Fk1u9VsWWr1MhkyQeOzeNbtnnMO96g&s"]
+        videos.video.icon = "fa-regular fa-circle-user";
+        videos.video.videoName = ["ipsum dolor sit, amet", "ipsum dolor sit, amet", "ipsum dolor sit, amet"];
+        videos.video.creatorName = ["KSI", "Synapse", "Synapse"];
+        videos.video.viewsAndTime = [{ views: "6,1 мил.", timePosted: "4 месеца" },
+        { views: "74 хил.", timePosted: "4 дни" },
+        { views: "74 хил.", timePosted: "4 дни" }];
+
+        videoGeneration(videos);
+
+
+//Shorts
+        function shortsGeneration(obj) {
+            let shorts = document.getElementById("shorts");
+            let shortsList = document.createElement("ul");
+
+            shorts.appendChild(shortsList);
+
+            shortsList.className = "shorts";
+
+            for (let i = 0; i < obj.shortsThumbnail.length; i++) {
+                let listItem = document.createElement("li");
+                let shortsImage = document.createElement("img");
+
+                shortsImage.className = `${obj.shortsThumbnailClass}`;
+                listItem.className = `${obj.shortsClass}`;
+                shortsImage.src = `${obj.shortsThumbnail[i]}`;
+
+                listItem.appendChild(shortsImage);
+                shortsList.appendChild(listItem);
+            }
+        }
+        class shorts {
+            shortsClass = String;
+            shortsThumbnail = Array;
+            shortsThumbnailClass = String;
+        }
+
+        shorts.shortsThumbnail = ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl37Ha8cXj2c-sdAN1bfoPl31dXDgypc55Kw&s",
+            "https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg",
+            "https://www.shutterstock.com/image-photo/sun-sets-behind-mountain-ranges-600nw-2479236003.jpg",
+            "https://img.magnific.com/free-photo/lavender-field-sunset-near-valensole_268835-3910.jpg?semt=ais_hybrid&w=740&q=80",
+            "https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg"
+        ]
+        shorts.shortsClass = "shortsItem";
+        shorts.shortsThumbnailClass = "shortsThumbnail";
+
+        shortsGeneration(shorts);
+
+    </script>
+
+    </html>
